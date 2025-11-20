@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анімації: Marquee та CSS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #444;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .marquee-container {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        /* CSS анімації */
+        .css-animation-container {
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .css-animation {
+            position: absolute;
+            white-space: nowrap;
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .scroll-left {
+            animation: scroll-left 10s linear infinite;
+        }
+        
+        .scroll-right {
+            animation: scroll-right 10s linear infinite;
+        }
+        
+        .scroll-up {
+            animation: scroll-up 8s linear infinite;
+        }
+        
+        .scroll-down {
+            animation: scroll-down 8s linear infinite;
+        }
+        
+        .alternate {
+            animation: alternate 6s ease-in-out infinite;
+        }
+        
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        @keyframes scroll-right {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes scroll-up {
+            0% { transform: translateY(100%); }
+            100% { transform: translateY(-100%); }
+        }
+        
+        @keyframes scroll-down {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        @keyframes alternate {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(calc(100% - 100px)); }
+        }
+        
+        .div-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .div-block {
+            width: 50px;
+            height: 50px;
+            background-color: #4CAF50;
+            border-radius: 4px;
+            animation: color-change 3s infinite alternate;
+        }
+        
+        .div-block:nth-child(2n) {
+            background-color: #2196F3;
+            animation-delay: 0.5s;
+        }
+        
+        .div-block:nth-child(3n) {
+            background-color: #FF9800;
+            animation-delay: 1s;
+        }
+        
+        @keyframes color-change {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); background-color: #E91E63; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Анімації: Marquee та CSS</h1>
+    
+    <div class="section">
+        <h2>Тег &lt;marquee&gt;</h2>
+        
+        <div class="marquee-container">
+            <h3>Звичайний рух вліво (за замовчуванням)</h3>
+            <marquee behavior="scroll" direction="left">Цей текст рухається вліво з використанням тегу marquee</marquee>
+        </div>
+        
+        <div class="marquee-container">
+            <h3>Рух вправо</h3>
+            <marquee behavior="scroll" direction="right">Цей текст рухається вправо з використанням тегу marquee</marquee>
+        </div>
+        
+        <div class="marquee-container">
+            <h3>Рух вгору</h3>
+            <marquee behavior="scroll" direction="up" height="100">Цей текст рухається вгору з використанням тегу marquee</marquee>
+        </div>
+        
+        <div class="marquee-container">
+            <h3>Рух вниз</h3>
+            <marquee behavior="scroll" direction="down" height="100">Цей текст рухається вниз з використанням тегу marquee</marquee>
+        </div>
+        
+        <div class="marquee-container">
+            <h3>Коливання (alternate)</h3>
+            <marquee behavior="alternate" direction="right">Цей текст коливається з використанням тегу marquee</marquee>
+        </div>
+        
+        <div class="marquee-container">
+            <h3>Прокручування з зупинкою (slide)</h3>
+            <marquee behavior="slide" direction="right" loop="1">Цей текст прокручується з зупинкою з використанням тегу marquee</marquee>
+        </div>
+        
+        <div class="marquee-container">
+            <h3>Зі зміненою швидкістю та кольором фону</h3>
+            <marquee behavior="scroll" direction="left" scrollamount="8" bgcolor="#e0f7fa">Цей текст рухається швидше з кольоровим фоном</marquee>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>CSS анімації</h2>
+        
+        <div class="css-animation-container">
+            <div class="css-animation scroll-left">Цей текст рухається вліво з використанням CSS анімації</div>
+        </div>
+        
+        <div class="css-animation-container">
+            <div class="css-animation scroll-right">Цей текст рухається вправо з використанням CSS анімації</div>
+        </div>
+        
+        <div class="css-animation-container">
+            <div class="css-animation scroll-up">Цей текст рухається вгору з використанням CSS анімації</div>
+        </div>
+        
+        <div class="css-animation-container">
+            <div class="css-animation scroll-down">Цей текст рухається вниз з використанням CSS анімації</div>
+        </div>
+        
+        <div class="css-animation-container">
+            <div class="css-animation alternate">Цей текст коливається з використанням CSS анімації</div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>Анімовані блоки div</h2>
+        <div class="div-container">
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+            <div class="div-block"></div>
+        </div>
+    </div>
+</body>
+</html>
